@@ -164,6 +164,14 @@ describe('POST /num-fetch', () => {
     });
     assert.equal(withPlus.status, 200);
     assert.deepEqual(withPlus.body, expected);
+
+    const prefixed = await requestJson(baseUrl, {
+      path: '/num_fetch/num-fetch',
+      headers: { 'X-API-Key': activeKey },
+      body: { phone: '918076068155' },
+    });
+    assert.equal(prefixed.status, 200);
+    assert.deepEqual(prefixed.body, expected);
   });
 
   it('parses valid numbers from another country and preserves leading zeros', async () => {

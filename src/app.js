@@ -16,7 +16,9 @@ function createApp({ findActiveApiKey } = {}) {
     return next(err);
   });
 
-  app.use(createNumFetchRouter({ findActiveApiKey }));
+  const numFetchRouter = createNumFetchRouter({ findActiveApiKey });
+  app.use(numFetchRouter);
+  app.use('/num_fetch', numFetchRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Not found' });
