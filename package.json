@@ -1,0 +1,22 @@
+{
+  "name": "phone-number-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "api-key:generate": "node src/cli/generateApiKey.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "libphonenumber-js": "^1.13.18",
+    "pg": "^8.23.1"
+  }
+}
