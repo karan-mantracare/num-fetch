@@ -8,15 +8,20 @@ class PhoneValidationError extends Error {
 }
 
 function lookupPhoneNumber(phone) {
-  if (typeof phone !== 'string' || phone.length === 0) {
+  if (typeof phone !== 'string') {
+    throw new PhoneValidationError('phone must be a string');
+  }
+
+  const trimmed = phone.trim();
+  if (trimmed.length === 0) {
     throw new PhoneValidationError('phone must be a non-empty string');
   }
 
-  if (!/^\+?\d+$/.test(phone)) {
+  if (!/^\+?\d+$/.test(trimmed)) {
     throw new PhoneValidationError('phone must contain only digits with an optional leading "+"');
   }
 
-  const normalized = phone.startsWith('+') ? phone : `+${phone}`;
+  const normalized = trimmed.startsWith('+') ? trimmed : `+${trimmed}`;
   const parsed = parsePhoneNumberFromString(normalized, { extract: false });
 
   if (!parsed || !parsed.isValid()) {

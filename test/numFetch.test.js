@@ -165,6 +165,13 @@ describe('POST /num-fetch', () => {
     assert.equal(withPlus.status, 200);
     assert.deepEqual(withPlus.body, expected);
 
+    const withLeadingSpace = await requestJson(baseUrl, {
+      headers: { 'X-API-Key': activeKey },
+      body: { phone: ' 918076068155 ' },
+    });
+    assert.equal(withLeadingSpace.status, 200);
+    assert.deepEqual(withLeadingSpace.body, expected);
+
     const prefixed = await requestJson(baseUrl, {
       path: '/num_fetch/num-fetch',
       headers: { 'X-API-Key': activeKey },
